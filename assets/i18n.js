@@ -1,5 +1,6 @@
 // 双语文案。保留原始文本节点，让重复切换及动态项目排序可逆。
 const EN_TEXT = {
+  "现在": "Present",
   "枝序未来 × 深圳河套学院": "AINORO × Shenzhen Loop Area Institute",
   "深圳河套学院 SLAI 标志": "Shenzhen Loop Area Institute (SLAI) logo",
   "访问 HI-Robot ↗": "Visit HI-Robot ↗",
