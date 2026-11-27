@@ -1,6 +1,6 @@
 # Pengxiang Lu | 卢鹏翔
 
-个人学术主页。采用与 tofour.github.io 相同形式的多页面静态目录：根目录首页、about 介绍页、project 项目详情页及附件目录。内容、样式和资源属于本个人主页。
+个人学术主页。采用多页面静态目录：根目录首页、about 介绍页、project 项目详情页及附件目录。内容、样式和资源属于本个人主页。
 
 ## 目录
 
@@ -62,7 +62,7 @@ code: "https://github.com/你的用户名/仓库"
 
 所有页面右上角均有 EN / 中文 按钮，选择保存在浏览器中，跨页面生效。双语文案集中在 `assets/i18n.js`，新增中文内容后在 EN_TEXT 中加入对应翻译。简历 PDF 保持原文件，英文界面明确标为 Chinese PDF。
 
-视觉主题采用蓝色，可切换深浅模式；主色与背景变量位于 assets/style.css。
+视觉主题采用深墨色与冰蓝 / 青色点缀，包含网格背景、蓝紫光晕、动态刻度环和研究方向条，可切换深浅模式。正文为 18–20px，项目使用宽幅图文布局。共享视觉样式位于 assets/style.css 末尾的 Research studio 区块；手机端使用双行导航和单列内容布局。
 
 项目列表中的 Memory for VLA 已替换为 CH32V203 DOUBLE-FOC。内容来源：https://github.com/pengxiang-lu/ch32v203-double-foc 。旧 vla-memory 地址保留跳转。
 

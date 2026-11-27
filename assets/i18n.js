@@ -1,5 +1,27 @@
 // 双语文案。保留原始文本节点，让重复切换及动态项目排序可逆。
 const EN_TEXT = {
+  "枝序未来 × 深圳河套学院": "AINORO × Shenzhen Loop Area Institute",
+  "深圳河套学院 SLAI 标志": "Shenzhen Loop Area Institute (SLAI) logo",
+  "访问 HI-Robot ↗": "Visit HI-Robot ↗",
+  科研经历: "Research Experience",
+  "南京大学 EMBODICA 实验室": "EMBODICA Lab, Nanjing University",
+  具身智能与机器人系统实验室: "Embodied Intelligence and Robotic Systems Lab",
+  "导师：邴振山 教授": "Advised by Prof. Zhenshan Bing",
+  "访问 EMBODICA ↗": "Visit EMBODICA ↗",
+  "EMBODICA 实验室标志": "EMBODICA Lab logo",
+  "枝序未来（AINORO）": "AINORO (枝序未来)",
+  "枝序未来 AINORO 标志": "AINORO logo",
+  "华南理工大学 HI-Robot 实验室": "HI-Robot Lab, South China University of Technology",
+  "导师：鹿振宇 教授": "Advised by Prof. Zhenyu Lu",
+  "科研实习 · 机器人操作": "Research Intern · Robot Manipulation",
+  我就读于: "I am studying at ",
+  "自动化科学与工程学院，智能科学与技术专业（2023–2027）。2026 年 9 月，被":
+    " in Intelligent Science and Technology at the School of Automation Science and Engineering (2023–2027). In September 2026, I received a preliminary admission offer from ",
+  "智能科学与技术学院拟录取，专业是人工智能专业。":
+    " to study Artificial Intelligence at the School of Intelligent Science and Technology.",
+  "，关注大语言模型驱动的机器人自主操作、Vision-Language-Action（VLA）模型，以及长时序任务中的记忆与鲁棒性。之前长期研究嵌入式软硬件，精通底层原理，喜欢从0手搓。":
+    ", focusing on LLM-driven autonomous robot manipulation, Vision-Language-Action (VLA) models, and memory and robustness in long-horizon tasks. I have extensive experience in embedded hardware and software, a deep understanding of low-level system fundamentals, and a passion for building systems from scratch.",
+  研究方向: "Research interests",
   个人介绍: "Introduction",
   科研与工程经历: "Research and Engineering Experience",
   本科期间学业表现: "Undergraduate Academic Performance",
@@ -350,6 +372,12 @@ const EN_TEXT = {
   卢鹏翔: "卢鹏翔",
 };
 const ZH_TEXT = {
+  PERCEPTION: "感知",
+  ACTION: "行动",
+  "FROM IDEAS TO REALITY": "从想法到真实世界",
+  "Embodied AI": "具身智能",
+  "Robot Learning": "机器人学习",
+  "Embedded Systems": "嵌入式系统",
   "Overview ↗": "研究概览 ↗",
   About: "关于我",
   News: "动态",
@@ -408,7 +436,16 @@ function applyLanguage() {
     if (!originalText.has(node)) originalText.set(node, node.nodeValue);
     const original = originalText.get(node),
       trimmed = original.trim();
-    node.nodeValue = trimmed ? original.replace(trimmed, translated(trimmed)) : original;
+    const localized = trimmed ? translated(trimmed) : "";
+    node.nodeValue = trimmed ? original.replace(trimmed, localized) : original;
+    // Source indentation before punctuation should not become a visible English space.
+    if (currentLanguage === "en" && /^[,.;:!?]/.test(localized)) {
+      node.nodeValue = node.nodeValue.trimStart();
+      const previous = node.previousSibling;
+      if (previous?.nodeType === Node.TEXT_NODE && /^\s*$/.test(previous.nodeValue)) {
+        previous.nodeValue = "";
+      }
+    }
   }
   document.querySelectorAll("[aria-label], [title], img[alt]").forEach((element) => {
     if (element.id === "language" || element.id === "theme") return;
